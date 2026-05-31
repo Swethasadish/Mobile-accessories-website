@@ -1,0 +1,122 @@
+[
+    {
+        "name": "Apple Silicone iPhone case 17",
+        "price": "899",
+        "image": "iphonecase1.jpg"
+    },
+    {
+        "name": "Basspro In-Ear Earphones",
+        "price": "499",
+        "image": "earphones1.webp"
+    },
+    {
+        "name": "EnergyPlus Power Bank",
+        "price": "1999",
+        "image": "powerbank1.webp"
+    },
+    {
+        "name": "ArmorGlass Screen Guard",
+        "price": "199",
+        "image": "screenguard1.jpg"
+    },
+    {
+        "name": "EchoBeat Bluetooth Speaker",
+        "price": "1499",
+        "image": "bluetooth1.jpg"
+    },
+    {
+        "name": "Airbeat wireless Airpods",
+        "price": "2999",
+        "image": "airpodes1.jpg"
+    },
+    {
+        "name": "Sony INZONE H7 Wireless gaming headset",
+        "price": "1499",
+        "image": "headphones`1.webp"
+    },
+    {
+        "name": "PowerFast Mobile Charger",
+        "price": "999",
+        "image": "chargers1.jpg"
+    },
+    {
+        "name": "FlexiHold Phone Stand",
+        "price": "299",
+        "image": "phone stand1.png"
+    },
+    {
+        "name": "ProStand Camera Tripod",
+        "price": "599",
+        "image": "tripod1.jpg"
+    },
+    {
+        "name": "Sandisk Cruzer Blade - USB flash drive",
+        "price": "650",
+        "image": "sandisk pendrive.webp"
+    },
+    {
+        "name": "Selphie stick for Tech-com - T35",
+        "price": "349",
+        "image": "selphie stick.jpg"
+    },
+    {
+        "name": "Logitech-M305 Wireless mouse",
+        "price": "699",
+        "image": "mouse.jpg"
+    },
+    {
+        "name": "Coolmate Laptop cooling pad",
+        "price": "1999",
+        "image": "cooling pad.jpg"
+    },
+    {
+        "name": "PS5 pro Gaming Console",
+        "price": "54990",
+        "image": "ps5.webp"
+    },
+    {
+        "name": "Vivo Y20 Phone case",
+        "price": "399",
+        "image": "vivo.jpg"
+    },
+    {
+        "name": "Oppo A15 Phone Case",
+        "price": "499",
+        "image": "oppo.webp"
+    },
+    {
+        "name": "Huawei P20 Earphones",
+        "price": "350",
+        "image": "earphones2.jpg"
+    },
+    {
+        "name": "VoltX portable Power Bank",
+        "price": "699",
+        "image": "powerbank2.png"
+    },
+    {
+        "name": "ShieldX Tempered Glass Screen Guard",
+        "price": "499",
+        "image": "screenguard2.webp"
+    },
+    {
+        "name": "Philips Black Bluetooth Speaker ",
+        "price": "1299",
+        "image": "speaker.webp"
+    },
+    {
+        "name": "BassPods Wireless Airpods",
+        "price": "2459",
+        "image": "airpodes2.webp"
+    },
+    {
+        "name": "Samsung Headphones",
+        "price": "2459",
+        "image": "headphones2.webp"
+    },
+    {
+        "name": "Charger",
+        "price": "789",
+        "image": "charger2.jpg"
+    }
+]
