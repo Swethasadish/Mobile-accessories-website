@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | Mobile Accessories Hub</title>
+
+<style>
+/* SAME CSS */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+        url("images/login.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    width: 450px;
+    padding: 26px 32px;
+    border-radius: 18px;
+    box-shadow: 0 22px 45px rgba(0,0,0,0.35);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 26px;
+    color: #112d4e;
+    font-weight: 700;
+}
+h2::after {
+    content: "Create your account ✨";
+    display: block;
+    font-size: 14px;
+    margin-top: 3px;
+    color: #3f72af;
+    font-weight: 500;
+}
+label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+input {
+    width: 96%;
+    padding: 9px;
+    margin-top: 4px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+}
+input:focus {
+    border-color: #3f72af;
+    box-shadow: 0 0 0 2px rgba(63,114,175,0.25);
+}
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 11px;
+    background: linear-gradient(135deg, #3f72af, #112d4e);
+    color: white;
+    border: none;
+    border-radius: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #c0392b;
+    text-align: center;
+}
+.link {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+}
+.link a {
+    color: #3f72af;
+    text-decoration: none;
+    font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2>Create Account</h2>
+
+<form action="UserRegister" method="post" onsubmit="return validateRegister()">
+
+<label>User ID</label>
+<input type="text" id="userId">
+
+<label>Username</label>
+<input type="text" id="username" name="username">
+
+<label>Email</label>
+<input type="email" id="email" name="email" required>
+
+<label>Password</label>
+<input type="password" id="password" name="password">
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword">
+
+<label>Mobile Number</label>
+<input type="text" id="mobile" name="mobile"
+       maxlength="10"
+       pattern="[0-9]{10}"
+       oninput="validateMobile(this)">
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p class="error" id="errorMsg"></p>
+
+<div class="link">
+Already have an account? <a href="logi.html">Login</a>
+</div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// restrict typing
+function validateMobile(input){
+    input.value = input.value.replace(/\D/g,''); // remove non-digits
+    if(input.value.length > 10){
+        input.value = input.value.slice(0,10);
+    }
+}
+
+function validateRegister() {
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+    let mobile = document.getElementById("mobile").value;
+    let error = document.getElementById("errorMsg");
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (username === "" || email === "" || password === "" || confirm === "" || mobile === "") {
+        error.innerHTML = "All fields are required";
+        return false;
+    }
+    else if (!emailPattern.test(email)) {
+        error.innerHTML = "Invalid email format";
+        return false;
+    }
+    else if (password.length < 6) {
+        error.innerHTML = "Password must be at least 6 characters";
+        return false;
+    }
+    else if (password !== confirm) {
+        error.innerHTML = "Passwords do not match";
+        return false;
+    }
+    else if (mobile.length !== 10) {
+        error.innerHTML = "Enter valid 10-digit mobile number";
+        return false;
+    }
+
+    return true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login | Mobile Accessories Hub</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+        url("images/login.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    width: 420px;
+    padding: 42px;
+    border-radius: 20px;
+    box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 30px;
+    color: #112d4e;
+    font-weight: 700;
+}
+
+h2::after {
+    content: "Welcome back 👋";
+    display: block;
+    font-size: 16px;
+    margin-top: 6px;
+    color: #3f72af;
+    font-weight: 500;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-size: 16px;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+input {
+    width: 95%;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background: #ffffff;
+}
+
+input:focus {
+    border-color: #3f72af;
+    box-shadow: 0 0 0 3px rgba(63,114,175,0.25);
+}
+
+button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    background: linear-gradient(135deg, #3f72af, #112d4e);
+    color: white;
+    border: none;
+    border-radius: 32px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+.error {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #c0392b;
+    text-align: center;
+    font-weight: 500;
+}
+
+.link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 15px;
+    color: #333;
+}
+
+.link a {
+    color: #3f72af;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Login</h2>
+
+<form action="UserLogin" method="post" onsubmit="return validateLogin()">
+
+<label>Email</label>
+<input type="email" id="loginEmail" name="email" autocomplete="on" required>
+
+<label>Password</label>
+<input type="password" id="loginPassword" name="password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p class="error" id="errorMsg"></p>
+
+<div class="link">
+Don’t have an account? <a href="register.html">Sign Up</a>
+</div>
+</div>
+
+<script>
+
+/* ------------------ COOKIE FUNCTIONS ------------------ */
+
+function setCookie(name, value, days) {
+    let date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    let expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+function getCookie(name) {
+    let cname = name + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i].trim();
+        if (c.indexOf(cname) === 0) {
+            return c.substring(cname.length, c.length);
+        }
+    }
+    return "";
+}
+
+/* ------------------ LOGIN VALIDATION ------------------ */
+
+function validateLogin() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+    let error = document.getElementById("errorMsg");
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "" || password === "") {
+        error.innerHTML = "All fields are required";
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        error.innerHTML = "Invalid email format";
+        return false;
+    }
+
+    if (password.length < 6) {
+        error.innerHTML = "Password must be at least 6 characters";
+        return false;
+    }
+
+    // Do not check localStorage anymore
+    // Let servlet check database
+
+    error.innerHTML = "";
+    setCookie("loggedInUser", email, 1);
+
+    return true;  // allow servlet to verify from database
+}
+
+</script>
+
+</body>
+</html>

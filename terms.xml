@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<terms>
+
+    <section>
+        <title>Product Availability</title>
+        <description>
+            All mobile accessories listed in the shop are subject to availability.
+            In case a product is out of stock after order placement, the customer
+            will be notified and offered a refund or replacement.
+        </description>
+    </section>
+
+    <section>
+        <title>Pricing Policy</title>
+        <description>
+            All prices displayed on the website are inclusive of applicable taxes
+            unless stated otherwise. Prices are subject to change without prior notice.
+        </description>
+    </section>
+
+    <section>
+        <title>Order Confirmation</title>
+        <description>
+            Orders will be confirmed only after successful payment.
+            An order confirmation message will be sent to the registered email
+            or mobile number of the customer.
+        </description>
+    </section>
+
+    <section>
+        <title>Shipping and Delivery</title>
+        <description>
+            Orders are usually processed within 1 to 2 working days.
+            Delivery timelines may vary based on the customer’s location and
+            courier service availability.
+        </description>
+    </section>
+
+    <section>
+        <title>Cancellation Policy</title>
+        <description>
+            Orders can be cancelled only before shipment.
+            Once the order has been shipped, cancellation requests will not be accepted.
+        </description>
+    </section>
+
+    <section>
+        <title>Return and Replacement</title>
+        <description>
+            Returns or replacements are accepted only for damaged or defective products.
+            Customers must report such issues within 3 days of delivery along with
+            valid proof such as images or videos.
+        </description>
+    </section>
+
+    <section>
+        <title>Warranty Policy</title>
+        <description>
+            Warranty coverage, if applicable, is provided by the manufacturer.
+            The shop is not responsible for warranty claims beyond facilitating
+            the necessary documentation.
+        </description>
+    </section>
+
+    <section>
+        <title>Product Usage</title>
+        <description>
+            Customers are advised to use mobile accessories as per the manufacturer’s
+            instructions. Improper usage may lead to damage and will void any warranty.
+        </description>
+    </section>
+
+    <section>
+        <title>Payment Terms</title>
+        <description>
+            Payments can be made using credit cards, debit cards, UPI, or net banking.
+            Cash on delivery may be available for selected products and locations.
+        </description>
+    </section>
+
+    <section>
+        <title>Privacy and Data Security</title>
+        <description>
+            Customer information is collected only for order processing and delivery.
+            The shop ensures that personal data is handled securely and is not shared
+            with third parties except as required for service fulfillment.
+        </description>
+    </section>
+
+</terms>
